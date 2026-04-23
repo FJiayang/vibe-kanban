@@ -1,0 +1,19 @@
+# Self-host override: use prebuilt images from GHCR instead of building locally.
+#
+# Usage:
+#   cd crates/remote
+#   docker compose -f docker-compose.yml -f docker-compose.selfhost.yml --profile relay pull
+#   docker compose -f docker-compose.yml -f docker-compose.selfhost.yml --profile relay up -d
+#
+# The image tag defaults to `latest`; override with `VK_IMAGE_TAG=<sha>` for pinning.
+# The owner defaults to `fjiayang`; override with `VK_IMAGE_OWNER=<org>` if the fork lives elsewhere.
+services:
+  remote-server:
+    image: ghcr.io/${VK_IMAGE_OWNER:-fjiayang}/vibe-kanban-remote:${VK_IMAGE_TAG:-latest}
+    build: !reset null
+    pull_policy: always
+
+  relay-server:
+    image: ghcr.io/${VK_IMAGE_OWNER:-fjiayang}/vibe-kanban-relay:${VK_IMAGE_TAG:-latest}
+    build: !reset null
+    pull_policy: always
